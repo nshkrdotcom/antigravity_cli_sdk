@@ -8,7 +8,7 @@ Prerequisites:
 
 - Antigravity CLI (`agy`) installed and authenticated
 - `mix deps.get`
-- secrets wrapper for live local sweeps: `~/scripts/with_bash_secrets`
+- Configure provider credentials before running live examples.
 
 Run one example:
 
@@ -21,7 +21,7 @@ Run all examples:
 
 ```bash
 bash examples/run_all.sh
-~/scripts/with_bash_secrets bash examples/run_all.sh
+bash examples/run_all.sh
 ```
 
 Run one example through the runner:

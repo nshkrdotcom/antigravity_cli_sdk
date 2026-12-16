@@ -72,7 +72,7 @@ mix run examples/simple_stream.exs
 Run the full SDK-owned example suite:
 
 ```bash
-~/scripts/with_bash_secrets bash examples/run_all.sh
+bash examples/run_all.sh
 ```
 
 The HexDocs Examples page is sourced from

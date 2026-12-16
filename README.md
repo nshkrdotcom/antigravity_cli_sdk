@@ -116,7 +116,7 @@ The example uses the real `agy` binary through `cli_subprocess_core`.
 Run the full SDK-owned suite with:
 
 ```bash
-~/scripts/with_bash_secrets bash examples/run_all.sh
+bash examples/run_all.sh
 ```
 
 See [Examples](examples/README.md) for the full inventory. ASM provider
