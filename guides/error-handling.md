@@ -3,7 +3,7 @@
 Public failures use `AntigravityCliSdk.Error`; streaming failures use
 `AntigravityCliSdk.Types.ErrorEvent`.
 
-Unsupported `completion_only` and `output_schema` requests return
+Unsupported `completion_only` requests return
 `kind: :unsupported_capability`. The error context preserves the provider,
 feature, activating option, and support state supplied by
 `CliSubprocessCore.ProviderFeatures.Error`.

@@ -20,7 +20,7 @@ process is launched.
 | `run_deadline_ms` | positive integer | `300_000` | non-rearming total run ceiling |
 | `transport_headless_timeout_ms` | positive integer | `5_000` | Core orphan-reap window |
 | `completion_only` | boolean | `false` | common intent; unsupported |
-| `output_schema` | term or nil | `nil` | common intent; unsupported |
+| `output_schema` | map or nil | `nil` | inline schema, terminal value in `ResultEvent.object` |
 | `api_key` | string or nil | `nil` | `ANTIGRAVITY_API_KEY` in child env |
 | `env` | map | `%{}` | child env overlay |
 | `execution_surface` | struct/map/keyword | local | core execution placement |

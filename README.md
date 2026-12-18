@@ -9,7 +9,7 @@
 
 # AntigravityCliSdk
 
-Current release: **0.5.0**.
+Current release: **0.6.0**.
 
 `AntigravityCliSdk` is the supported Google coding-agent SDK for the
 Antigravity CLI (`agy`). It gives Elixir applications a typed streaming API,
@@ -37,8 +37,8 @@ Refresh discovery and choose another advertised model if needed.
 
 ## Installation
 
-AntigravityCliSdk 0.5.0 requires Elixir 1.19 or later and
-`cli_subprocess_core ~> 0.10.0`.
+AntigravityCliSdk 0.6.0 requires Elixir 1.19 or later and
+`cli_subprocess_core ~> 0.11.0`.
 
 Sibling checkout during local development:
 
@@ -55,7 +55,7 @@ Hex dependency after publish:
 ```elixir
 def deps do
   [
-    {:antigravity_cli_sdk, "~> 0.5.0"}
+    {:antigravity_cli_sdk, "~> 0.6.0"}
   ]
 end
 ```
@@ -101,10 +101,10 @@ Three independent timeout controls are available:
 - `transport_headless_timeout_ms` is the bounded orphan-reap window passed to
   the Core transport.
 
-`completion_only: true` and non-nil `output_schema` are explicit common
-intents, but Antigravity currently rejects both with
-`AntigravityCliSdk.Error{kind: :unsupported_capability}` before resolving or
-starting `agy`.
+Pass a JSON Schema map as `output_schema` to request a structured result.
+Read `ResultEvent.object` from `AntigravityCliSdk.execute/2`. Only a successful
+terminal frame supplies the value. Run `mix run examples/structured_output.exs`
+with a signed-in agy CLI. The SDK still rejects `completion_only: true` before launch.
 
 ## Live Example
 

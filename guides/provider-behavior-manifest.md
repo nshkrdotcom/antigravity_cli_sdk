@@ -18,7 +18,7 @@ typed rejection with the requested slug and no automatic fallback.
 | conversation/continue | argument and example suites | renders `--conversation` and `--continue` |
 | extra directories | argument and example suites | repeatable `--add-dir`, never comma-delimited |
 | governed launch | `GovernedLaunchTest` | command/cwd/env/credential authority fails closed |
-| structured output | Core feature manifest and `CLITest` | unsupported; typed rejection before process start |
+| structured output | Core feature manifest and `CLITest` | inline schema with stream-json terminal result |
 | completion-only | Core feature manifest and `CLITest` | unsupported; sandbox/permissions are insufficient evidence |
 | live provider run | `test/live/antigravity_live_test.exs` | optional; requires installed/authenticated `agy` |
 

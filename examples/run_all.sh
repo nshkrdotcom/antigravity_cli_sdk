@@ -8,6 +8,7 @@ cd "$PROJECT_DIR"
 
 EXAMPLES=(
   "simple_run"
+  "structured_output"
   "simple_stream"
   "sync_sequence"
   "model_selection"

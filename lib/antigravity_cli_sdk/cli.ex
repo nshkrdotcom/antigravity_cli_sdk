@@ -4,6 +4,7 @@ defmodule AntigravityCliSdk.CLI do
   alias AntigravityCliSdk.{ArgBuilder, Configuration, Error, GovernedLaunch, Options}
   alias AntigravityCliSdk.Runtime.CLI, as: RuntimeCLI
   alias CliSubprocessCore.{Command, CommandSpec, ProviderCLI, ProviderFeatures}
+  alias CliSubprocessCore.ProviderProfiles.Antigravity
 
   @spec resolve(keyword()) :: {:ok, CommandSpec.t()} | {:error, Error.t()}
   def resolve(opts \\ []) when is_list(opts) do
@@ -24,10 +25,18 @@ defmodule AntigravityCliSdk.CLI do
   def build_invocation(opts) when is_list(opts) do
     prompt = Keyword.fetch!(opts, :prompt)
     options = opts |> Keyword.get(:options, %Options{}) |> Options.validate!()
-    args = ArgBuilder.build_args(options, prompt)
 
     with :ok <- require_supported_features(options),
+         {:ok, schema_args} <-
+           Antigravity.schema_args(options.output_schema),
          {:ok, authority} <- GovernedLaunch.authority(options) do
+      args = ArgBuilder.build_args(options, prompt)
+
+      args =
+        if schema_args == [],
+          do: args,
+          else: args ++ ["--output-format", "stream-json"] ++ schema_args
+
       case authority do
         nil -> standalone_invocation(args, options)
         _authority -> GovernedLaunch.invocation(args, options)
@@ -44,6 +53,7 @@ defmodule AntigravityCliSdk.CLI do
       profile: RuntimeCLI.Profile,
       prompt: prompt,
       options: options,
+      output_schema: options.output_schema,
       metadata: Keyword.get(opts, :metadata, %{}),
       subscriber: normalize_subscriber!(Keyword.get(opts, :subscriber)),
       session_event_tag: Keyword.get(opts, :session_event_tag, RuntimeCLI.session_event_tag()),

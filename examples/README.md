@@ -77,3 +77,7 @@ For lifecycle tests, `timeout_ms`, `run_deadline_ms`, and
 No example imports `agent_session_manager`. Antigravity is the supported Google
 coding-agent SDK; the retired `gemini_cli_sdk` remains retired, and `gemini_ex`
 is a distinct model API SDK. These examples use `agy` only.
+
+### Structured output
+
+Run `mix run examples/structured_output.exs` with agy 1.5.25 and an authenticated account. It requires a successful terminal object with an integer answer. A text-only answer fails the check.

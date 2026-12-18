@@ -87,7 +87,7 @@ defmodule AntigravityCliSdk.Types do
       %ResultEvent{
         status: payload.status,
         stop_reason: payload.stop_reason,
-        result: Map.get(output, :result, Map.get(output, "result")),
+        result: Map.get(output, :response) || Map.get(output, :result, Map.get(output, "result")),
         object: payload.object,
         provider_session_id: provider_session_id,
         output: payload.output,

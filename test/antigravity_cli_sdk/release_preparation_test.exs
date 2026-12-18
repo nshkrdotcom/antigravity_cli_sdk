@@ -13,21 +13,21 @@ defmodule AntigravityCliSdk.ReleasePreparationTest do
     :inference
   ]
 
-  test "release metadata targets Antigravity CLI SDK 0.5.0 on Elixir 1.19" do
+  test "release metadata targets Antigravity CLI SDK 0.6.0 on Elixir 1.19" do
     project = Mix.Project.config()
 
-    assert project[:version] == "0.5.0"
+    assert project[:version] == "0.6.0"
     assert project[:elixir] == "~> 1.19"
-    assert project[:docs][:source_ref] == "v0.5.0"
+    assert project[:docs][:source_ref] == "v0.6.0"
     assert project[:homepage_url] == "https://hex.pm/packages/antigravity_cli_sdk"
   end
 
-  test "publish mode selects cli_subprocess_core 0.10.0 from Hex" do
-    assert {:cli_subprocess_core, "~> 0.10.0"} =
+  test "publish mode selects cli_subprocess_core 0.11.0 from Hex" do
+    assert {:cli_subprocess_core, "~> 0.11.0"} =
              List.keyfind(standalone_deps(), :cli_subprocess_core, 0)
   end
 
-  test "package metadata is complete for the 0.5.0 Hex release" do
+  test "package metadata is complete for the 0.6.0 Hex release" do
     package = Mix.Project.config()[:package]
 
     assert package[:name] == "antigravity_cli_sdk"

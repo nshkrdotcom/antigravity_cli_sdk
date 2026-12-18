@@ -108,13 +108,23 @@ defmodule AntigravityCliSdk.CLITest do
            ]
   end
 
+  test "schema runs use terminal stream-json objects" do
+    opts = %Options{
+      cli_command: executable_fixture!("agy-schema"),
+      output_schema: %{"type" => "object"}
+    }
+
+    assert {:ok, invocation} = CLI.build_invocation(prompt: "hello", options: opts)
+
+    assert ["--output-format", "stream-json", "--json-schema", schema] =
+             Enum.take(invocation.args, -4)
+
+    assert Jason.decode!(schema) == opts.output_schema
+  end
+
   test "common unsupported intents fail before CLI resolution" do
     for options <- [
-          %Options{cli_command: "/missing/agy", completion_only: true},
-          %Options{
-            cli_command: "/missing/agy",
-            output_schema: %{"type" => "object"}
-          }
+          %Options{cli_command: "/missing/agy", completion_only: true}
         ] do
       assert {:error,
               %Error{
