@@ -124,10 +124,8 @@ defmodule AntigravityCliSdk.MixProject do
         "guides/error-handling.md": [title: "Error Handling"],
         "guides/testing.md": [title: "Testing"],
         "guides/asm-integration.md": [title: "ASM Integration"],
-        "guides/provider-behavior-manifest.md": [title: "Provider Behavior Manifest"],
         "guides/architecture.md": [title: "Architecture"],
-        "guides/migrating-to-0.4.md": [title: "Migrating to 0.4"],
-        "guides/migrating-to-0.3.md": [title: "Migrating to 0.3"],
+        "guides/migrating-to-0.6.md": [title: "Migrating to 0.6"],
         "examples/README.md": [title: "Examples", filename: "examples"],
         "CHANGELOG.md": [title: "Changelog"],
         LICENSE: [title: "License"]
@@ -139,8 +137,7 @@ defmodule AntigravityCliSdk.MixProject do
           "guides/options.md",
           "guides/authentication.md",
           "guides/error-handling.md",
-          "guides/migrating-to-0.4.md",
-          "guides/migrating-to-0.3.md"
+          "guides/migrating-to-0.6.md"
         ],
         Runtime: [
           "guides/streaming.md",
@@ -148,8 +145,7 @@ defmodule AntigravityCliSdk.MixProject do
         ],
         Architecture: [
           "guides/architecture.md",
-          "guides/asm-integration.md",
-          "guides/provider-behavior-manifest.md"
+          "guides/asm-integration.md"
         ],
         Testing: ["guides/testing.md"],
         Examples: ["examples/README.md"],

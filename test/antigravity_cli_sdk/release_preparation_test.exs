@@ -64,7 +64,10 @@ defmodule AntigravityCliSdk.ReleasePreparationTest do
     assert header =~ ~s(src="assets/antigravity_cli_sdk.svg")
     assert header =~ ~s(width="200")
     assert header =~ ~s(href="https://github.com/nshkrdotcom/antigravity_cli_sdk")
-    assert header =~ ~s(href="LICENSE")
+
+    assert header =~
+             ~s(href="https://github.com/nshkrdotcom/antigravity_cli_sdk/blob/main/LICENSE")
+
     assert length(Regex.scan(~r/img\.shields\.io/, header)) == 2
   end
 

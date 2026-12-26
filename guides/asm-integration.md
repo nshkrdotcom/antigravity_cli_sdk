@@ -13,14 +13,11 @@ The lane:
 - uses the same completion-only and structured-output capability decisions as
   Core.
 
-For an application that selects the optional lane after both releases are
-published:
+To enable this lane, include both dependencies.
 
 ```elixir
 [
-  {:agent_session_manager, "~> 0.12.0"},
-  {:antigravity_cli_sdk, "~> 0.3.0"}
+  {:agent_session_manager, "~> 0.18.0"},
+  {:antigravity_cli_sdk, "~> 0.6.1"}
 ]
 ```
-
-Publication order is Core 0.7.0, this SDK 0.3.0, then ASM 0.14.0 or newer.

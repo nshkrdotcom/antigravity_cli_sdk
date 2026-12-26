@@ -1,13 +1,11 @@
-# Migrating to 0.4
+# Migrating to 0.6
 
-Antigravity CLI SDK 0.4 introduces model and reasoning effort forwarding support
-for the Antigravity CLI (`agy --model`, `agy --effort`), supporting `gemini-3.8-flash`
-and related catalog models provided by `cli_subprocess_core ~> 0.8.0`.
-
-Update the dependency:
+Use `antigravity_cli_sdk ~> 0.6.1` with `cli_subprocess_core ~> 0.12.0`. If you pin
+Core directly, update both dependencies together. For applications using
+Agent Session Manager, use `agent_session_manager ~> 0.18.0`.
 
 ```elixir
-{:antigravity_cli_sdk, "~> 0.4.0"}
+{:antigravity_cli_sdk, "~> 0.6.1"}
 ```
 
 ## Model Selection and Reasoning Effort

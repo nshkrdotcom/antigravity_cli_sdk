@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="assets/antigravity_cli_sdk.svg" alt="AntigravityCliSdk" width="200"/>
+  <img src="assets/antigravity_cli_sdk.svg" alt="AntigravityCliSdk" width="200" height="200">
 </p>
 
 <p align="center">
-  <a href="https://github.com/nshkrdotcom/antigravity_cli_sdk"><img src="https://img.shields.io/badge/GitHub-nshkrdotcom%2Fantigravity_cli_sdk-24292e?logo=github" alt="GitHub"/></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"/></a>
+  <a href="https://github.com/nshkrdotcom/antigravity_cli_sdk"><img src="https://img.shields.io/badge/GitHub-nshkrdotcom%2Fantigravity__cli__sdk-24292e?logo=github" alt="GitHub"></a>
+  <a href="https://github.com/nshkrdotcom/antigravity_cli_sdk/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
 </p>
 
 # AntigravityCliSdk
@@ -40,17 +40,7 @@ Refresh discovery and choose another advertised model if needed.
 AntigravityCliSdk 0.6.1 requires Elixir 1.19 or later and
 `cli_subprocess_core ~> 0.12.0`.
 
-Sibling checkout during local development:
-
-```elixir
-def deps do
-  [
-    {:antigravity_cli_sdk, path: "../antigravity_cli_sdk"}
-  ]
-end
-```
-
-Hex dependency after publish:
+Add the package to your dependencies.
 
 ```elixir
 def deps do
@@ -132,7 +122,9 @@ examples live in `agent_session_manager/examples`.
 - [Error Handling](guides/error-handling.md)
 - [Testing](guides/testing.md)
 - [ASM Integration](guides/asm-integration.md)
-- [Provider Behavior Manifest](guides/provider-behavior-manifest.md)
 - [Architecture](guides/architecture.md)
-- [Migrating to 0.3](guides/migrating-to-0.3.md)
 - [Examples](examples/README.md)
+
+## License
+
+Licensed under the [MIT License](LICENSE).
