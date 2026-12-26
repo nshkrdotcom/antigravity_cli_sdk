@@ -5,6 +5,27 @@ defmodule AntigravityCliSdk.Runtime.CLITest do
   alias AntigravityCliSdk.Types.{MessageEvent, ResultEvent}
   alias CliSubprocessCore.{Event, Payload}
 
+  @tag :tmp_dir
+  test "a dedicated runtime attempt observes cancellation separately from close", %{tmp_dir: dir} do
+    path = Path.join(dir, "fixture")
+    File.write!(path, "#!/bin/sh\nexec sleep 30\n")
+    File.chmod!(path, 0o755)
+
+    assert {:ok, session, info, h} =
+             CLI.start_attempt(
+               prompt: "fixture",
+               options: %Options{cli_command: path},
+               subscriber: {self(), make_ref()}
+             )
+
+    refute Map.has_key?(info, :attempt)
+
+    assert {:ok, %{decision: :cancelled, cleanup: %{status: :clean}}} =
+             CliSubprocessCore.Attempt.close(h)
+
+    assert :ok = CLI.close(session)
+  end
+
   test "render_for_test/1 exposes normalized invocation details" do
     path = executable_fixture!("agy-render")
 

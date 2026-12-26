@@ -17,7 +17,7 @@ To enable this lane, include both dependencies.
 
 ```elixir
 [
-  {:agent_session_manager, "~> 0.18.0"},
-  {:antigravity_cli_sdk, "~> 0.6.1"}
+  {:agent_session_manager, "~> 0.19.0"},
+  {:antigravity_cli_sdk, "~> 0.7.0"}
 ]
 ```

@@ -5,12 +5,12 @@
 
 It is the supported Google coding-agent SDK. The retired `gemini_cli_sdk`
 remains retired, while `gemini_ex` is a distinct model API SDK. This package
-requires Elixir 1.19 or later and `cli_subprocess_core ~> 0.12.0`.
+requires Elixir 1.19 or later and `cli_subprocess_core ~> 0.13.0`.
 
 ## 1. Add The Dependency
 
 ```elixir
-{:antigravity_cli_sdk, "~> 0.6.1"}
+{:antigravity_cli_sdk, "~> 0.7.0"}
 ```
 
 ## 2. Install And Authenticate `agy`

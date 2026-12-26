@@ -1,11 +1,11 @@
 # Migrating to 0.6
 
-Use `antigravity_cli_sdk ~> 0.6.1` with `cli_subprocess_core ~> 0.12.0`. If you pin
+Use `antigravity_cli_sdk ~> 0.7.0` with `cli_subprocess_core ~> 0.13.0`. If you pin
 Core directly, update both dependencies together. For applications using
-Agent Session Manager, use `agent_session_manager ~> 0.18.0`.
+Agent Session Manager, use `agent_session_manager ~> 0.19.0`.
 
 ```elixir
-{:antigravity_cli_sdk, "~> 0.6.1"}
+{:antigravity_cli_sdk, "~> 0.7.0"}
 ```
 
 ## Model Selection and Reasoning Effort

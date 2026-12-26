@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] - 2026-12-25
+
+### Added
+
+- Use `Runtime.CLI.start_attempt/2` to receive a dedicated session and a cleanup handle.
+
 ## [0.6.1] - 2026-12-25
 
 - Require `cli_subprocess_core ~> 0.12.0` for compatibility with ASM 0.18.0.
@@ -120,6 +126,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   current Google coding-agent SDK; `gemini_ex` remains a distinct model API
   SDK.
 
+[0.7.0]: https://github.com/nshkrdotcom/antigravity_cli_sdk/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/nshkrdotcom/antigravity_cli_sdk/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/nshkrdotcom/antigravity_cli_sdk/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/nshkrdotcom/antigravity_cli_sdk/compare/v0.4.1...v0.5.0

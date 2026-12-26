@@ -4,7 +4,7 @@ defmodule AntigravityCliSdk.MixProject do
   use Mix.Project
 
   @app :antigravity_cli_sdk
-  @version "0.6.1"
+  @version "0.7.0"
   @source_url "https://github.com/nshkrdotcom/antigravity_cli_sdk"
   @homepage_url "https://hex.pm/packages/antigravity_cli_sdk"
   @docs_url "https://hexdocs.pm/antigravity_cli_sdk"
@@ -49,7 +49,7 @@ defmodule AntigravityCliSdk.MixProject do
 
   defp deps do
     [
-      workspace_dep({:cli_subprocess_core, "~> 0.12.0"}),
+      workspace_dep({:cli_subprocess_core, "~> 0.13.0"}),
       {:jason, "~> 1.4.5"},
       {:zoi, "~> 0.19.0 or ~> 0.20.1"},
       {:ex_doc, "~> 0.40.5", only: :dev, runtime: false},

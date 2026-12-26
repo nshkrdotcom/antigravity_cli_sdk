@@ -60,11 +60,16 @@ defmodule AntigravityCliSdk.Runtime.CLI do
   end
 
   @type start_option ::
-          {:prompt, String.t()}
+          {:attempt, struct() | nil}
+          | {:prompt, String.t()}
           | {:options, Options.t()}
           | {:subscriber, {pid(), reference()}}
           | {:metadata, map()}
           | {:session_event_tag, atom()}
+
+  @doc "Start a dedicated CLI session with a separately awaitable cleanup handle."
+  def start_attempt(opts, control \\ []),
+    do: CliSubprocessCore.Attempt.start(__MODULE__, opts, control)
 
   @spec start_session([start_option()]) ::
           {:ok, pid(), %{info: map(), projection_state: map(), temp_dir: nil}}
@@ -81,6 +86,8 @@ defmodule AntigravityCliSdk.Runtime.CLI do
       |> CLI.build_session_options(options, opts)
       |> Keyword.merge(Options.execution_surface_options(options))
       |> Keyword.update(:metadata, @runtime_metadata, &Map.merge(@runtime_metadata, &1))
+
+    session_opts = Keyword.merge(session_opts, Keyword.take(opts, [:attempt]))
 
     child_spec = %{
       id: {Session, make_ref()},

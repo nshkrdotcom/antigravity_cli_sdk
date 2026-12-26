@@ -9,7 +9,7 @@
 
 # AntigravityCliSdk
 
-Current release: **0.6.1**.
+Current release: **0.7.0**.
 
 `AntigravityCliSdk` is the supported Google coding-agent SDK for the
 Antigravity CLI (`agy`). It gives Elixir applications a typed streaming API,
@@ -37,15 +37,15 @@ Refresh discovery and choose another advertised model if needed.
 
 ## Installation
 
-AntigravityCliSdk 0.6.1 requires Elixir 1.19 or later and
-`cli_subprocess_core ~> 0.12.0`.
+AntigravityCliSdk 0.7.0 requires Elixir 1.19 or later and
+`cli_subprocess_core ~> 0.13.0`.
 
 Add the package to your dependencies.
 
 ```elixir
 def deps do
   [
-    {:antigravity_cli_sdk, "~> 0.6.1"}
+    {:antigravity_cli_sdk, "~> 0.7.0"}
   ]
 end
 ```
@@ -124,6 +124,10 @@ examples live in `agent_session_manager/examples`.
 - [ASM Integration](guides/asm-integration.md)
 - [Architecture](guides/architecture.md)
 - [Examples](examples/README.md)
+
+## Observing cleanup
+
+Use `AntigravityCliSdk.Runtime.CLI.start_attempt/2` to receive a dedicated session and a cleanup handle. A cancellation acknowledgment records a decision. A clean receipt confirms closure of the dedicated transport only. It cannot certify descendant or remote provider termination. Await the handle within 30 seconds of settlement.
 
 ## License
 
