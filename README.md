@@ -9,7 +9,7 @@
 
 # AntigravityCliSdk
 
-Current release: **0.6.0**.
+Current release: **0.6.1**.
 
 `AntigravityCliSdk` is the supported Google coding-agent SDK for the
 Antigravity CLI (`agy`). It gives Elixir applications a typed streaming API,
@@ -37,8 +37,8 @@ Refresh discovery and choose another advertised model if needed.
 
 ## Installation
 
-AntigravityCliSdk 0.6.0 requires Elixir 1.19 or later and
-`cli_subprocess_core ~> 0.11.0`.
+AntigravityCliSdk 0.6.1 requires Elixir 1.19 or later and
+`cli_subprocess_core ~> 0.12.0`.
 
 Sibling checkout during local development:
 
@@ -55,7 +55,7 @@ Hex dependency after publish:
 ```elixir
 def deps do
   [
-    {:antigravity_cli_sdk, "~> 0.6.0"}
+    {:antigravity_cli_sdk, "~> 0.6.1"}
   ]
 end
 ```
