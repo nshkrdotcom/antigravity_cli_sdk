@@ -10,6 +10,7 @@ defmodule AntigravityCliSdk.ReleasePreparationTest do
     :codex_sdk,
     :amp_sdk,
     :cursor_cli_sdk,
+    :grok_cli_sdk,
     :inference
   ]
 
